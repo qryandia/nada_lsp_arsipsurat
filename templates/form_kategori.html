@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Kategori Surat >> {{ 'Edit' if kategori else 'Tambah' }}</h2>
+
+<form method="post">
+  {% if kategori %}
+  <div class="mb-3">
+    <label class="form-label">ID</label>
+    <input type="text" class="form-control" value="{{ kategori.id }}" readonly>
+  </div>
+  {% endif %}
+  <div class="mb-3">
+    <label class="form-label">ID</label>
+    {% if kategori %}
+        <input type="text" class="form-control" value="{{ kategori.id }}" readonly>
+    {% else %}
+        <input type="text" class="form-control" value="{{ next_id }}" readonly>
+    {% endif %}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Nama Kategori</label>
+    <input type="text" name="nama" class="form-control" value="{{ kategori.nama if kategori else '' }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Keterangan</label>
+    <textarea name="keterangan" class="form-control">{{ kategori.keterangan if kategori else '' }}</textarea>
+  </div>
+
+  <a href="{{ url_for('list_kategori') }}" class="btn btn-secondary"><< Kembali</a>
+  <button type="submit" class="btn btn-primary">Simpan</button>
+</form>
+{% endblock %}

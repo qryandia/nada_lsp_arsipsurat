@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Detail Arsip Surat</h2>
+
+<ul class="list-group mb-3">
+  <li class="list-group-item"><strong>Nomor Surat:</strong> {{ surat.nomor_surat }}</li>
+  <li class="list-group-item"><strong>Kategori:</strong> {{ surat.kategori.nama }}</li>
+  <li class="list-group-item"><strong>Judul:</strong> {{ surat.judul }}</li>
+  <li class="list-group-item"><strong>Waktu Unggah:</strong> {{ surat.uploaded_at.strftime("%Y-%m-%d %H:%M") }}</li>
+</ul>
+
+<div class="mb-3">
+  <embed src="{{ url_for('static', filename='../uploads/' ~ surat.filename) }}" type="application/pdf" width="100%" height="500px" />
+</div>
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary"><< Kembali</a>
+<a href="{{ url_for('download_surat', id=surat.id) }}" class="btn btn-success">Unduh</a>
+{% endblock %}

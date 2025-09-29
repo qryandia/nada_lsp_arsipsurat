@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Arsip Surat</h2>
+
+<form method="get" class="mb-3 d-flex">
+  <input type="text" name="q" class="form-control me-2" placeholder="Cari judul surat...">
+  <button class="btn btn-primary">Cari</button>
+</form>
+
+<a href="{{ url_for('upload_surat') }}" class="btn btn-success mb-3">Arsipkan Surat..</a>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Kategori</th>
+      <th>Judul</th>
+      <th>Waktu Unggah</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in surat %}
+    <tr>
+      <td>{{ s.nomor_surat }}</td>
+      <td>{{ s.kategori.nama }}</td>
+      <td>{{ s.judul }}</td>
+      <td>{{ s.uploaded_at.strftime("%Y-%m-%d %H:%M") }}</td>
+      <td>
+        <a href="{{ url_for('uploads', filename=s.filename) }}" class="btn btn-sm btn-success">Unduh</a>
+        <a href="{{ url_for('view_surat', id=s.id) }}" class="btn btn-sm btn-primary">Lihat >></a>
+        <form action="{{ url_for('delete_surat', id=s.id) }}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Yakin mau hapus?')">Hapus</button>
+        </form>
+      </td>
+
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
